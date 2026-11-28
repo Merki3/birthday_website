@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy 22nd Birthday! • Nov 28</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fredoka:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Hidden Background Music Player (YouTube: lEFpxCyc3U4) -->
+    <div id="bg-music-slot" class="yt-hidden-frame" aria-hidden="true"></div>
+
+    <!-- Floating Background Music Pill -->
+    <button id="bg-music-toggle" class="music-pill" type="button" title="Toggle Background Music">
+        <span class="eq-bars" id="eq-bars">
+            <i></i><i></i><i></i>
+        </span>
+        <span id="bg-music-label">Music: Starting...</span>
+    </button>
+
+    <!-- ==================== STAGE 1: NOTEBOOK COVER CALENDAR ==================== -->
+    <section id="stage-1" class="stage active">
+        <div class="stage1-pattern"></div>
+
+        <div class="deco-sticker st-1" aria-hidden="true">✨</div>
+        <div class="deco-sticker st-2" aria-hidden="true">🌷</div>
+        <div class="deco-sticker st-3" aria-hidden="true">🤍</div>
+        <div class="deco-sticker st-4" aria-hidden="true">🎂</div>
+
+        <div class="polaroid-board">
+            <div class="polaroids-cluster">
+                <figure class="polaroid p-one">
+                    <div class="gold-tape"></div>
+                    <div class="photo-slot">
+                        <img src="calendar-1.jpg" alt="Memory 1" data-label="calendar-1.jpg" />
+                    </div>
+                    <figcaption>Sweet Moments</figcaption>
+                </figure>
+
+                <figure class="polaroid p-two">
+                    <div class="gold-tape"></div>
+                    <div class="photo-slot">
+                        <img src="calendar-2.jpg" alt="Memory 2" data-label="calendar-2.jpg" />
+                    </div>
+                    <figcaption>Golden Days</figcaption>
+                </figure>
+
+                <figure class="polaroid p-three">
+                    <div class="gold-tape"></div>
+                    <div class="photo-slot">
+                        <img src="calendar-3.jpg" alt="Memory 3" data-label="calendar-3.jpg" />
+                    </div>
+                    <figcaption>Always Radiant</figcaption>
+                </figure>
+            </div>
+
+            <!-- Spiral Notebook Calendar Cover -->
+            <div class="notebook-wrapper">
+                <div class="spiral-springs" aria-hidden="true">
+                    <div class="spring-unit"><span class="hole"></span><span class="coil"></span></div>
+                    <div class="spring-unit"><span class="hole"></span><span class="coil"></span></div>
+                    <div class="spring-unit"><span class="hole"></span><span class="coil"></span></div>
+                    <div class="spring-unit"><span class="hole"></span><span class="coil"></span></div>
+                    <div class="spring-unit"><span class="hole"></span><span class="coil"></span></div>
+                    <div class="spring-unit"><span class="hole"></span><span class="coil"></span></div>
+                    <div class="spring-unit"><span class="hole"></span><span class="coil"></span></div>
+                    <div class="spring-unit"><span class="hole"></span><span class="coil"></span></div>
+                    <div class="spring-unit"><span class="hole"></span><span class="coil"></span></div>
+                    <div class="spring-unit"><span class="hole"></span><span class="coil"></span></div>
+                </div>
+
+                <div class="notebook-pages-stack">
+                    <div class="calendar-card notebook-cover">
+                        <span class="corner-guard cg-tl" aria-hidden="true"></span>
+                        <span class="corner-guard cg-tr" aria-hidden="true"></span>
+                        <span class="corner-guard cg-bl" aria-hidden="true"></span>
+                        <span class="corner-guard cg-br" aria-hidden="true"></span>
+
+                        <div class="notebook-ribbon" aria-hidden="true">★ 22</div>
+
+                        <div class="calendar-banner">
+                            <div class="notebook-label-tag">✦ BIRTHDAY EDITION • VOL. 22 ✦</div>
+                            <p class="cursive-subtitle">I'm so glad you are born</p>
+                            <h1 class="month-title">NOVEMBER</h1>
+                            <div class="gold-divider"><span>━━ ✦ ━━</span></div>
+                        </div>
+
+                        <div class="calendar-body">
+                            <div class="weekdays">
+                                <span>SUN</span>
+                                <span>MON</span>
+                                <span>TUE</span>
+                                <span>WED</span>
+                                <span>THU</span>
+                                <span>FRI</span>
+                                <span>SAT</span>
+                            </div>
+                            <div id="calendar-grid" class="days-grid"></div>
+                            <div class="notebook-footer-note">
+                                <span>“A day worth celebrating forever”</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STAGE 2: INTERACTIVE CAKE & WISH ==================== -->
+    <section id="stage-2" class="stage">
+        <canvas id="celebration-canvas"></canvas>
+        <div id="balloons-layer" class="balloons-layer"></div>
+
+        <div id="popper-left" class="popper popper-left" aria-hidden="true">🎉</div>
+        <div id="popper-right" class="popper popper-right" aria-hidden="true">🎉</div>
+
+        <div class="cake-stage-content">
+            <h2 id="wish-typewriter" class="typewriter-heading" aria-live="polite"></h2>
+
+            <div class="cake-stage-visual">
+                <button id="candle-btn" class="candle-trigger" type="button" aria-label="Press the candle to blow">
+                    <div id="smoke-group" class="smoke-group">
+                        <span class="smoke s1"></span>
+                        <span class="smoke s2"></span>
+                        <span class="smoke s3"></span>
+                    </div>
+                    <div id="candle-flame" class="flame-container">
+                        <div class="flame-aura"></div>
+                        <div class="flame-outer"></div>
+                        <div class="flame-inner"></div>
+                    </div>
+                    <div class="candle-wick"></div>
+                    <div class="candle-body"></div>
+                    <div class="candle-icing-base"></div>
+                </button>
+
+                <svg class="cake-svg" viewBox="0 0 360 250" width="360" height="250" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="tierTop" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#F6D8DC" />
+                            <stop offset="50%" stop-color="#FFF0F3" />
+                            <stop offset="100%" stop-color="#E8B8C0" />
+                        </linearGradient>
+                        <linearGradient id="tierBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#5A0E24" />
+                            <stop offset="50%" stop-color="#8A0829" />
+                            <stop offset="100%" stop-color="#47071A" />
+                        </linearGradient>
+                        <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#B8860B" />
+                            <stop offset="50%" stop-color="#F7DF8B" />
+                            <stop offset="100%" stop-color="#D4AF37" />
+                        </linearGradient>
+                    </defs>
+
+                    <ellipse cx="180" cy="226" rx="158" ry="16" fill="#D4AF37" opacity="0.35" />
+                    <rect x="40" y="212" width="280" height="10" rx="5" fill="url(#goldRim)" />
+                    <path d="M145 222 L215 222 L202 242 L158 242 Z" fill="url(#goldRim)" />
+                    <ellipse cx="180" cy="243" rx="52" ry="6" fill="#B8860B" />
+
+                    <rect x="64" y="132" width="232" height="80" rx="14" fill="url(#tierBottom)" />
+                    <path
+                        d="M64 146 Q83 166 102 146 Q121 166 140 146 Q159 166 178 146 Q197 166 216 146 Q235 166 254 146 Q273 166 296 146 L296 136 Q296 132 282 132 L78 132 Q64 132 64 136 Z"
+                        fill="#FDF8F5" />
+                    <circle cx="102" cy="182" r="4.5" fill="#D4AF37" />
+                    <circle cx="141" cy="182" r="4.5" fill="#D4AF37" />
+                    <circle cx="180" cy="182" r="5.5" fill="#F3D678" />
+                    <circle cx="219" cy="182" r="4.5" fill="#D4AF37" />
+                    <circle cx="258" cy="182" r="4.5" fill="#D4AF37" />
+                    <rect x="64" y="206" width="232" height="6" rx="3" fill="url(#goldRim)" />
+
+                    <rect x="98" y="64" width="164" height="68" rx="12" fill="url(#tierTop)" />
+                    <ellipse cx="180" cy="65" rx="82" ry="8" fill="#FFF7F9" />
+                    <path
+                        d="M98 76 Q114 94 130 76 Q146 94 162 76 Q178 94 194 76 Q210 94 226 76 Q244 94 262 76 L262 68 Q262 64 248 64 L112 64 Q98 64 98 68 Z"
+                        fill="#800020" />
+                    <circle cx="130" cy="108" r="3.5" fill="#800020" />
+                    <circle cx="155" cy="108" r="3.5" fill="#D4AF37" />
+                    <circle cx="180" cy="108" r="4.5" fill="#800020" />
+                    <circle cx="205" cy="108" r="3.5" fill="#D4AF37" />
+                    <circle cx="230" cy="108" r="3.5" fill="#800020" />
+                    <rect x="98" y="126" width="164" height="6" rx="3" fill="url(#goldRim)" />
+                </svg>
+            </div>
+
+            <p id="blow-instruction" class="pulse-prompt">Press the candle to blow</p>
+        </div>
+    </section>
+
+    <!-- ==================== STAGE 3: BALLOON 22 & STAR FRAME ==================== -->
+    <section id="stage-3" class="stage gingham-bg">
+        <div class="gingham-vignette"></div>
+
+        <div class="disco-hanger">
+            <div class="disco-string"></div>
+            <div class="disco-ball" title="Celebrate 22">
+                <span>🪩</span>
+            </div>
+        </div>
+
+        <div class="world-stage">
+            <div class="star-centerpiece">
+                <div class="balloon-22-group" aria-label="22 Balloon">
+                    <div class="foil-digit fd-left">
+                        <svg viewBox="0 0 110 145" width="90" height="118" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="foilGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFF2B2" />
+                                    <stop offset="30%" stop-color="#E6BE44" />
+                                    <stop offset="65%" stop-color="#B88917" />
+                                    <stop offset="100%" stop-color="#F7DC79" />
+                                </linearGradient>
+                            </defs>
+                            <path
+                                d="M22 44 C22 16, 86 14, 86 46 C86 72, 46 84, 34 102 L88 102 C95 102, 96 122, 86 122 L20 122 C11 122, 10 105, 18 93 C36 69, 64 62, 64 46 C64 36, 42 36, 42 47 C42 56, 22 56, 22 44 Z"
+                                fill="url(#foilGold)" stroke="#8F670A" stroke-width="2.5" stroke-linejoin="round" />
+                            <path d="M30 34 C38 24, 62 23, 72 32" fill="none" stroke="#FFFFFF" stroke-width="4"
+                                stroke-linecap="round" opacity="0.85" />
+                            <path d="M26 110 L76 110" fill="none" stroke="#FFFFFF" stroke-width="3"
+                                stroke-linecap="round" opacity="0.7" />
+                            <polygon points="48,122 56,122 52,130" fill="#B88917" />
+                            <path d="M52 130 Q46 136 53 142" fill="none" stroke="#800020" stroke-width="2" />
+                        </svg>
+                    </div>
+
+                    <div class="foil-digit fd-right">
+                        <svg viewBox="0 0 110 145" width="90" height="118" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="foilMaroon" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F6B8C4" />
+                                    <stop offset="30%" stop-color="#A8183B" />
+                                    <stop offset="70%" stop-color="#5A0E24" />
+                                    <stop offset="100%" stop-color="#D4AF37" />
+                                </linearGradient>
+                            </defs>
+                            <path
+                                d="M22 44 C22 16, 86 14, 86 46 C86 72, 46 84, 34 102 L88 102 C95 102, 96 122, 86 122 L20 122 C11 122, 10 105, 18 93 C36 69, 64 62, 64 46 C64 36, 42 36, 42 47 C42 56, 22 56, 22 44 Z"
+                                fill="url(#foilMaroon)" stroke="#D4AF37" stroke-width="2.5" stroke-linejoin="round" />
+                            <path d="M30 34 C38 24, 62 23, 72 32" fill="none" stroke="#FFFFFF" stroke-width="4"
+                                stroke-linecap="round" opacity="0.82" />
+                            <path d="M26 110 L76 110" fill="none" stroke="#F6D8DC" stroke-width="3"
+                                stroke-linecap="round" opacity="0.72" />
+                            <polygon points="48,122 56,122 52,130" fill="#800020" />
+                            <path d="M52 130 Q58 136 51 142" fill="none" stroke="#D4AF37" stroke-width="2" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="star-photo-assembly">
+                    <div class="peeking-gif-camera" aria-hidden="true">
+                        <div class="camera-flash-burst"></div>
+                        <svg viewBox="0 0 110 90" width="94" height="76">
+                            <rect x="14" y="22" width="82" height="54" rx="12" fill="#5A0E24" stroke="#D4AF37"
+                                stroke-width="3" />
+                            <rect x="14" y="34" width="82" height="28" fill="#F6D8DC" />
+                            <path d="M34 22 L40 12 H66 L72 22 Z" fill="#800020" stroke="#D4AF37" stroke-width="2.5" />
+                            <rect x="74" y="15" width="14" height="7" rx="2" fill="#D4AF37" />
+                            <circle cx="55" cy="48" r="19" fill="#2A0611" stroke="#D4AF37" stroke-width="3.5" />
+                            <circle cx="55" cy="48" r="12" fill="#183A4A" />
+                            <circle cx="50" cy="43" r="4" fill="#FFFFFF" opacity="0.85" />
+                            <circle class="rec-dot" cx="84" cy="29" r="4" fill="#FF3B30" />
+                        </svg>
+                        <span class="snap-tag">SNAP! ✨</span>
+                    </div>
+
+                    <div class="star-frame-box">
+                        <svg class="star-svg" viewBox="0 0 320 320" aria-label="Birthday Star Frame">
+                            <defs>
+                                <clipPath id="star-clip">
+                                    <polygon
+                                        points="160,14 204,108 306,120 230,190 250,292 160,242 70,292 90,190 14,120 116,108" />
+                                </clipPath>
+                                <linearGradient id="starGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F5DC86" />
+                                    <stop offset="50%" stop-color="#D4AF37" />
+                                    <stop offset="100%" stop-color="#9E7B1C" />
+                                </linearGradient>
+                            </defs>
+                            <polygon
+                                points="160,14 204,108 306,120 230,190 250,292 160,242 70,292 90,190 14,120 116,108"
+                                fill="#F6D8DC" />
+                            <text x="160" y="168" text-anchor="middle" fill="#800020" font-family="Poppins, sans-serif"
+                                font-size="13" font-weight="500">star-profile.jpg</text>
+                            <image href="star-profile.jpg" x="10" y="10" width="300" height="300"
+                                preserveAspectRatio="xMidYMid slice" clip-path="url(#star-clip)" />
+                            <polygon
+                                points="160,14 204,108 306,120 230,190 250,292 160,242 70,292 90,190 14,120 116,108"
+                                fill="none" stroke="url(#starGold)" stroke-width="8" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges Row/Orbit (Responsive on mobile, floating orbit on desktop) -->
+            <div class="badges-orbit">
+                <div class="floating-badge b-moon">
+                    <span class="badge-icon">🌙✨</span>
+                    <span class="badge-text">Moonlit Dreamer</span>
+                </div>
+
+                <div class="floating-badge b-camera">
+                    <span class="badge-icon">📸🎞️</span>
+                    <span class="badge-text">Captured Moments</span>
+                </div>
+
+                <div class="floating-badge b-moto">
+                    <span class="badge-icon">🏍️💨</span>
+                    <span class="badge-text">Open-Road Joyrides</span>
+                </div>
+
+                <div class="floating-badge b-mountain">
+                    <span class="badge-icon">⛰️🌿</span>
+                    <span class="badge-text">Nature &amp; Adventure</span>
+                </div>
+
+                <div class="floating-badge b-sea">
+                    <span class="badge-icon">🌊🐚</span>
+                    <span class="badge-text">Ocean Soul</span>
+                </div>
+
+                <div class="floating-badge b-edu">
+                    <span class="badge-icon">📖🍎</span>
+                    <span class="badge-text">Future Educator</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="tap-continue-prompt">Tap anywhere to continue</p>
+    </section>
+
+    <!-- ==================== STAGE 4: LUXURY KEEPSAKE MAIN HUB ==================== -->
+    <section id="stage-4" class="stage gingham-bg">
+        <div class="gingham-vignette"></div>
+
+        <!-- Decorative Picnic & Keepsake Scatter Accents -->
+        <div class="hub-deco hd-1" aria-hidden="true">🌷</div>
+        <div class="hub-deco hd-2" aria-hidden="true">✨</div>
+        <div class="hub-deco hd-3" aria-hidden="true">🤍</div>
+        <div class="hub-deco hd-4" aria-hidden="true">🎀</div>
+
+        <div class="lace-frame">
+            <!-- Ornate Top Ribbon Crest -->
+            <div class="hub-crest" aria-hidden="true">
+                <span>❦</span>
+                <span class="crest-pill">NOVEMBER 28 • KEEPSAKE BOX</span>
+                <span>❦</span>
+            </div>
+
+            <!-- Corner Floral Filigree -->
+            <span class="hub-corner hc-tl" aria-hidden="true">❧</span>
+            <span class="hub-corner hc-tr" aria-hidden="true">❧</span>
+            <span class="hub-corner hc-bl" aria-hidden="true">❧</span>
+            <span class="hub-corner hc-br" aria-hidden="true">❧</span>
+
+            <header class="hub-header">
+                <h2 class="hub-title">Little Keepsakes For You</h2>
+                <p class="hub-subtitle">Tap any keepsake card below to open a birthday surprise</p>
+                <div class="hub-ornament-line" aria-hidden="true"><span>━━━ ✦ 🌷 ✦ ━━━</span></div>
+            </header>
+
+            <div class="feature-grid">
+                <button class="feature-box" data-feature="letter" type="button">
+                    <span class="card-tag">01</span>
+                    <div class="box-icon-wrap">
+                        <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
+                            <rect x="10" y="20" width="60" height="42" rx="6" fill="#800020" stroke="#D4AF37"
+                                stroke-width="2.5" />
+                            <path d="M10 22 L40 45 L70 22" fill="none" stroke="#F6D8DC" stroke-width="2.5"
+                                stroke-linecap="round" />
+                            <circle cx="40" cy="43" r="6" fill="#D4AF37" />
+                        </svg>
+                    </div>
+                    <h3>The Letter</h3>
+                    <p>Note for you</p>
+                    <span class="card-open-hint">Open Note →</span>
+                </button>
+
+                <button class="feature-box" data-feature="music" type="button">
+                    <span class="card-tag">02</span>
+                    <div class="box-icon-wrap">
+                        <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
+                            <circle cx="40" cy="40" r="28" fill="#5A0E24" stroke="#D4AF37" stroke-width="2.5" />
+                            <path d="M34 50 V26 L54 22 V46" fill="none" stroke="#FDF8F5" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <circle cx="29" cy="50" r="5.5" fill="#F6D8DC" />
+                            <circle cx="49" cy="46" r="5.5" fill="#F6D8DC" />
+                        </svg>
+                    </div>
+                    <h3>Music</h3>
+                    <p>A song that feels like you</p>
+                    <span class="card-open-hint">Play Vinyl →</span>
+                </button>
+
+                <button class="feature-box" data-feature="flowers" type="button">
+                    <span class="card-tag">03</span>
+                    <div class="box-icon-wrap">
+                        <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
+                            <path d="M40 42 V64 M40 54 L28 46 M40 50 L52 42" stroke="#4D7C5B" stroke-width="3"
+                                stroke-linecap="round" />
+                            <circle cx="40" cy="24" r="7" fill="#F6D8DC" />
+                            <circle cx="30" cy="31" r="7" fill="#800020" />
+                            <circle cx="50" cy="31" r="7" fill="#800020" />
+                            <circle cx="34" cy="41" r="7" fill="#D4AF37" />
+                            <circle cx="46" cy="41" r="7" fill="#D4AF37" />
+                            <circle cx="40" cy="33" r="5.5" fill="#FDF8F5" />
+                        </svg>
+                    </div>
+                    <h3>Flowers</h3>
+                    <p>Six petals of admiration</p>
+                    <span class="card-open-hint">Bloom Bouquet →</span>
+                </button>
+
+                <button class="feature-box" data-feature="camera" type="button">
+                    <span class="card-tag">04</span>
+                    <div class="box-icon-wrap">
+                        <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
+                            <rect x="14" y="24" width="52" height="36" rx="8" fill="#5A0E24" stroke="#D4AF37"
+                                stroke-width="2.5" />
+                            <path d="M28 24 L33 17 H47 L52 24" fill="#800020" stroke="#D4AF37" stroke-width="2" />
+                            <circle cx="40" cy="42" r="11" fill="#FDF8F5" stroke="#D4AF37" stroke-width="3" />
+                            <circle cx="40" cy="42" r="5.5" fill="#800020" />
+                            <circle cx="56" cy="31" r="2.5" fill="#F6D8DC" />
+                        </svg>
+                    </div>
+                    <h3>Camera</h3>
+                    <p>Snapshots &amp; sweet company</p>
+                    <span class="card-open-hint">View Photos →</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== FEATURE 1: VINTAGE OLD-PAPER LETTER ==================== -->
+        <div id="modal-letter" class="feature-overlay hidden">
+            <div id="envelope-step" class="envelope-stage">
+                <div id="peeking-envelope" class="envelope-container" role="button" tabindex="0"
+                    aria-label="Click the letter to open and read">
+                    <div class="envelope-back"></div>
+                    <div class="peeking-paper">
+                        <span class="paper-salutation">My Dearest Ate</span>
+                        <span class="paper-preview">Happy 22nd Birthday, Ate!</span>
+                        <span class="click-letter-badge">Click the letter to open &amp; read ✨</span>
+                    </div>
+                    <div class="envelope-front"></div>
+                    <div class="wax-seal">22</div>
+                </div>
+            </div>
+
+            <div id="full-letter-step" class="full-letter-spread hidden">
+                <div class="letter-left-col">
+                    <div class="open-envelope-prop">
+                        <div class="open-flap"></div>
+                        <div class="open-pocket"></div>
+                    </div>
+
+                    <figure class="letter-polaroid lp-1">
+                        <div class="photo-slot">
+                            <img src="letter-polaroid-1.jpg" alt="Memory Polaroid 1"
+                                data-label="letter-polaroid-1.jpg" />
+                        </div>
+                        <figcaption>Warmth &amp; Grace</figcaption>
+                    </figure>
+
+                    <figure class="letter-polaroid lp-2">
+                        <div class="photo-slot">
+                            <img src="letter-polaroid-2.jpg" alt="Memory Polaroid 2"
+                                data-label="letter-polaroid-2.jpg" />
+                        </div>
+                        <figcaption>Keep Blooming</figcaption>
+                    </figure>
+                </div>
+
+                <!-- Vintage Aged Parchment Paper -->
+                <article class="letter-paper-sheet vintage-parchment">
+                    <span class="parchment-corner pc-tl" aria-hidden="true">❦</span>
+                    <span class="parchment-corner pc-tr" aria-hidden="true">❦</span>
+                    <span class="parchment-stamp" aria-hidden="true">NOV 28 • 22</span>
+
+                    <div class="letter-scroll-content">
+                        <h3 class="letter-salutation-title">My Dearest Ate</h3>
+                        <p class="letter-sub-greeting">Happy 22nd Birthday, Ate!</p>
+                        <div class="parchment-rule" aria-hidden="true"><span>━━ ✦ ━━</span></div>
+                        <p>I hope your day is as beautiful as the things you love. You remind me of nature in a way —
+                            calm, genuine, and full of beauty in the simplest things. Just like how flowers bloom in
+                            their own time, I hope you continue to grow, discover new things, and become the person
+                            you're meant to be. Never rush your journey because beautiful things take time to blossom.
+                        </p>
+                        <p>As you enter another chapter of your life, I hope you never lose that love and appreciation
+                            you have for nature and all the little things that make life special. And as an education
+                            major, I hope you never lose that passion for learning and inspiring others. I know teaching
+                            isn't always easy, but I hope you remember that just like planting seeds, the things you
+                            teach and the kindness you share can grow into something meaningful in someone else's life.
+                        </p>
+                        <p>Thank you for being the person you are, Ate. I hope life gives you more reasons to smile,
+                            more places to explore, more beautiful sunsets to witness, and more moments that make you
+                            appreciate being alive. May this year bring you the peace you deserve, the happiness you've
+                            been looking for, and the courage to pursue everything your heart wishes for.</p>
+                        <p>Always take care of yourself, Ate. Don't forget to give yourself the same love, patience, and
+                            kindness that you give to the world around you. You deserve all the beautiful things life
+                            has to offer.</p>
+                        <p class="letter-closing-line">Happy 22nd again, Ate! Keep growing, keep blooming, and never
+                            stop finding beauty in this little world. 🌷🤍</p>
+                    </div>
+                    <p class="return-cue">Click anywhere to go back</p>
+                </article>
+            </div>
+        </div>
+
+        <!-- ==================== FEATURE 2: MUSIC ==================== -->
+        <div id="modal-music" class="feature-overlay hidden">
+            <div class="music-showcase">
+                <div class="dedication-card">
+                    <span class="music-tag">Now Playing • From 0:20</span>
+                    <h3 class="song-title">Perfect — Ed Sheeran</h3>
+                    <p class="song-dedication">
+                        Just like your favorite song, Perfect by Ed Sheeran, not necessarily because everything about
+                        you has to be perfect, but because there's something so effortlessly beautiful about the way you
+                        are. It's in your smile, your personality, the way you appreciate the little things, and the way
+                        you see beauty in nature. I think the sweetest kind of beauty is the one that doesn't need to be
+                        changed or explained, and that's what makes you special. I hope you never feel the need to be
+                        someone else just to be appreciated. I hope you see yourself the way the people who genuinely
+                        admire you do. Because sometimes, a person doesn't have to be perfect to be someone truly
+                        special, and I think you're one of those people.
+                    </p>
+                </div>
+
+                <div class="vinyl-stage">
+                    <div class="tonearm"></div>
+                    <div class="vinyl-disc spinning">
+                        <div class="vinyl-grooves"></div>
+                        <div class="vinyl-label">
+                            <span>22</span>
+                            <small>BDAY</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="youtube-player-slot" class="yt-hidden-frame"></div>
+
+                <p class="return-cue light-cue">Click again to go back</p>
+            </div>
+        </div>
+
+        <!-- ==================== FEATURE 3: FLOWERS ==================== -->
+        <div id="modal-flowers" class="feature-overlay hidden">
+            <div class="sun-orb" aria-hidden="true">
+                <div class="sun-core"></div>
+                <div class="sun-rays"></div>
+            </div>
+
+            <div class="pollen-field" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="flowers-scene">
+                <div class="petals-column left-petals">
+                    <button class="petal-btn p-left" data-petal="moon" type="button">
+                        <span>Moon</span>
+                    </button>
+                    <button class="petal-btn p-left" data-petal="sea" type="button">
+                        <span>The Sea</span>
+                    </button>
+                    <button class="petal-btn p-left" data-petal="wildflower" type="button">
+                        <span>Wildflower</span>
+                    </button>
+                </div>
+
+                <div class="bouquet-center" id="bouquet-stage">
+                    <svg class="bouquet-svg" viewBox="0 0 380 420" width="340" height="376" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="roseMaroon" cx="45%" cy="40%" r="60%">
+                                <stop offset="0%" stop-color="#C92A4E" />
+                                <stop offset="55%" stop-color="#800020" />
+                                <stop offset="100%" stop-color="#4A0619" />
+                            </radialGradient>
+                            <radialGradient id="peonyBlush" cx="45%" cy="40%" r="60%">
+                                <stop offset="0%" stop-color="#FFF5F7" />
+                                <stop offset="60%" stop-color="#F6D8DC" />
+                                <stop offset="100%" stop-color="#DDA2AE" />
+                            </radialGradient>
+                            <radialGradient id="goldBlossom" cx="45%" cy="40%" r="60%">
+                                <stop offset="0%" stop-color="#FFF4C2" />
+                                <stop offset="65%" stop-color="#E5BE46" />
+                                <stop offset="100%" stop-color="#B58917" />
+                            </radialGradient>
+                            <linearGradient id="vasePorcelain" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#EAD8DC" />
+                                <stop offset="35%" stop-color="#FFFFFF" />
+                                <stop offset="100%" stop-color="#DFC6CC" />
+                            </linearGradient>
+                        </defs>
+
+                        <g class="breeze-sway-group">
+                            <g class="stems-layer">
+                                <path d="M190 295 Q140 215 102 135" stroke="#356649" stroke-width="6.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M190 295 Q240 215 278 135" stroke="#356649" stroke-width="6.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M190 295 Q185 190 190 92" stroke="#28523A" stroke-width="7.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M190 295 Q122 235 78 192" stroke="#477A5B" stroke-width="5.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M190 295 Q258 235 302 192" stroke="#477A5B" stroke-width="5.5" fill="none"
+                                    stroke-linecap="round" />
+
+                                <g class="leaf-sway l1">
+                                    <path d="M142 225 C105 215, 86 190, 110 178 C132 168, 152 198, 142 225 Z"
+                                        fill="#4D8262" />
+                                </g>
+                                <g class="leaf-sway l2">
+                                    <path d="M238 225 C275 215, 294 190, 270 178 C248 168, 228 198, 238 225 Z"
+                                        fill="#4D8262" />
+                                </g>
+                                <g class="leaf-sway l3">
+                                    <path d="M168 182 C135 162, 126 132, 148 126 C168 120, 180 155, 168 182 Z"
+                                        fill="#3B6E50" />
+                                </g>
+                                <g class="leaf-sway l4">
+                                    <path d="M212 182 C245 162, 254 132, 232 126 C212 120, 200 155, 212 182 Z"
+                                        fill="#3B6E50" />
+                                </g>
+                            </g>
+
+                            <g class="flower-head bloom-d1" transform="translate(102, 132)">
+                                <g class="petals-ring outer-ring">
+                                    <ellipse cx="0" cy="-24" rx="14" ry="22" fill="url(#peonyBlush)" />
+                                    <ellipse cx="0" cy="-24" rx="14" ry="22" transform="rotate(60)"
+                                        fill="url(#peonyBlush)" />
+                                    <ellipse cx="0" cy="-24" rx="14" ry="22" transform="rotate(120)"
+                                        fill="url(#peonyBlush)" />
+                                    <ellipse cx="0" cy="-24" rx="14" ry="22" transform="rotate(180)"
+                                        fill="url(#peonyBlush)" />
+                                    <ellipse cx="0" cy="-24" rx="14" ry="22" transform="rotate(240)"
+                                        fill="url(#peonyBlush)" />
+                                    <ellipse cx="0" cy="-24" rx="14" ry="22" transform="rotate(300)"
+                                        fill="url(#peonyBlush)" />
+                                </g>
+                                <g class="petals-ring inner-ring">
+                                    <circle cx="0" cy="0" r="18" fill="#F4C2CC" />
+                                    <circle cx="0" cy="0" r="9" fill="#D4AF37" />
+                                </g>
+                            </g>
+
+                            <g class="flower-head bloom-d2" transform="translate(278, 132)">
+                                <g class="petals-ring outer-ring">
+                                    <ellipse cx="0" cy="-24" rx="14" ry="22" fill="url(#peonyBlush)" />
+                                    <ellipse cx="0" cy="-24" rx="14" ry="22" transform="rotate(60)"
+                                        fill="url(#peonyBlush)" />
+                                    <ellipse cx="0" cy="-24" rx="14" ry="22" transform="rotate(120)"
+                                        fill="url(#peonyBlush)" />
+                                    <ellipse cx="0" cy="-24" rx="14" ry="22" transform="rotate(180)"
+                                        fill="url(#peonyBlush)" />
+                                    <ellipse cx="0" cy="-24" rx="14" ry="22" transform="rotate(240)"
+                                        fill="url(#peonyBlush)" />
+                                    <ellipse cx="0" cy="-24" rx="14" ry="22" transform="rotate(300)"
+                                        fill="url(#peonyBlush)" />
+                                </g>
+                                <g class="petals-ring inner-ring">
+                                    <circle cx="0" cy="0" r="18" fill="#F4C2CC" />
+                                    <circle cx="0" cy="0" r="9" fill="#D4AF37" />
+                                </g>
+                            </g>
+
+                            <g class="flower-head bloom-d3" transform="translate(76, 190)">
+                                <g class="petals-ring outer-ring">
+                                    <ellipse cx="0" cy="-19" rx="10" ry="18" fill="url(#goldBlossom)" />
+                                    <ellipse cx="0" cy="-19" rx="10" ry="18" transform="rotate(72)"
+                                        fill="url(#goldBlossom)" />
+                                    <ellipse cx="0" cy="-19" rx="10" ry="18" transform="rotate(144)"
+                                        fill="url(#goldBlossom)" />
+                                    <ellipse cx="0" cy="-19" rx="10" ry="18" transform="rotate(216)"
+                                        fill="url(#goldBlossom)" />
+                                    <ellipse cx="0" cy="-19" rx="10" ry="18" transform="rotate(288)"
+                                        fill="url(#goldBlossom)" />
+                                </g>
+                                <circle cx="0" cy="0" r="9" fill="#800020" />
+                            </g>
+
+                            <g class="flower-head bloom-d3" transform="translate(304, 190)">
+                                <g class="petals-ring outer-ring">
+                                    <ellipse cx="0" cy="-19" rx="10" ry="18" fill="url(#goldBlossom)" />
+                                    <ellipse cx="0" cy="-19" rx="10" ry="18" transform="rotate(72)"
+                                        fill="url(#goldBlossom)" />
+                                    <ellipse cx="0" cy="-19" rx="10" ry="18" transform="rotate(144)"
+                                        fill="url(#goldBlossom)" />
+                                    <ellipse cx="0" cy="-19" rx="10" ry="18" transform="rotate(216)"
+                                        fill="url(#goldBlossom)" />
+                                    <ellipse cx="0" cy="-19" rx="10" ry="18" transform="rotate(288)"
+                                        fill="url(#goldBlossom)" />
+                                </g>
+                                <circle cx="0" cy="0" r="9" fill="#800020" />
+                            </g>
+
+                            <g class="flower-head bloom-d2" transform="translate(145, 178)">
+                                <g class="petals-ring outer-ring">
+                                    <ellipse cx="0" cy="-21" rx="12" ry="19" fill="#FDF8F5" stroke="#F6D8DC"
+                                        stroke-width="2" />
+                                    <ellipse cx="0" cy="-21" rx="12" ry="19" transform="rotate(72)" fill="#FDF8F5"
+                                        stroke="#F6D8DC" stroke-width="2" />
+                                    <ellipse cx="0" cy="-21" rx="12" ry="19" transform="rotate(144)" fill="#FDF8F5"
+                                        stroke="#F6D8DC" stroke-width="2" />
+                                    <ellipse cx="0" cy="-21" rx="12" ry="19" transform="rotate(216)" fill="#FDF8F5"
+                                        stroke="#F6D8DC" stroke-width="2" />
+                                    <ellipse cx="0" cy="-21" rx="12" ry="19" transform="rotate(288)" fill="#FDF8F5"
+                                        stroke="#F6D8DC" stroke-width="2" />
+                                </g>
+                                <circle cx="0" cy="0" r="10" fill="#D4AF37" />
+                            </g>
+
+                            <g class="flower-head bloom-d2" transform="translate(235, 178)">
+                                <g class="petals-ring outer-ring">
+                                    <ellipse cx="0" cy="-21" rx="12" ry="19" fill="#FDF8F5" stroke="#F6D8DC"
+                                        stroke-width="2" />
+                                    <ellipse cx="0" cy="-21" rx="12" ry="19" transform="rotate(72)" fill="#FDF8F5"
+                                        stroke="#F6D8DC" stroke-width="2" />
+                                    <ellipse cx="0" cy="-21" rx="12" ry="19" transform="rotate(144)" fill="#FDF8F5"
+                                        stroke="#F6D8DC" stroke-width="2" />
+                                    <ellipse cx="0" cy="-21" rx="12" ry="19" transform="rotate(216)" fill="#FDF8F5"
+                                        stroke="#F6D8DC" stroke-width="2" />
+                                    <ellipse cx="0" cy="-21" rx="12" ry="19" transform="rotate(288)" fill="#FDF8F5"
+                                        stroke="#F6D8DC" stroke-width="2" />
+                                </g>
+                                <circle cx="0" cy="0" r="10" fill="#D4AF37" />
+                            </g>
+
+                            <g class="flower-head bloom-center" transform="translate(190, 94)">
+                                <g class="petals-ring outer-ring">
+                                    <ellipse cx="0" cy="-34" rx="19" ry="30" fill="url(#roseMaroon)" />
+                                    <ellipse cx="0" cy="-34" rx="19" ry="30" transform="rotate(45)"
+                                        fill="url(#roseMaroon)" />
+                                    <ellipse cx="0" cy="-34" rx="19" ry="30" transform="rotate(90)"
+                                        fill="url(#roseMaroon)" />
+                                    <ellipse cx="0" cy="-34" rx="19" ry="30" transform="rotate(135)"
+                                        fill="url(#roseMaroon)" />
+                                    <ellipse cx="0" cy="-34" rx="19" ry="30" transform="rotate(180)"
+                                        fill="url(#roseMaroon)" />
+                                    <ellipse cx="0" cy="-34" rx="19" ry="30" transform="rotate(225)"
+                                        fill="url(#roseMaroon)" />
+                                    <ellipse cx="0" cy="-34" rx="19" ry="30" transform="rotate(270)"
+                                        fill="url(#roseMaroon)" />
+                                    <ellipse cx="0" cy="-34" rx="19" ry="30" transform="rotate(315)"
+                                        fill="url(#roseMaroon)" />
+                                </g>
+                                <g class="petals-ring inner-ring">
+                                    <ellipse cx="0" cy="-18" rx="13" ry="19" transform="rotate(22)" fill="#A8183B" />
+                                    <ellipse cx="0" cy="-18" rx="13" ry="19" transform="rotate(94)" fill="#A8183B" />
+                                    <ellipse cx="0" cy="-18" rx="13" ry="19" transform="rotate(166)" fill="#A8183B" />
+                                    <ellipse cx="0" cy="-18" rx="13" ry="19" transform="rotate(238)" fill="#A8183B" />
+                                    <ellipse cx="0" cy="-18" rx="13" ry="19" transform="rotate(310)" fill="#A8183B" />
+                                    <circle cx="0" cy="0" r="13" fill="#F3D678" />
+                                    <circle cx="0" cy="0" r="6" fill="#800020" />
+                                </g>
+                            </g>
+                        </g>
+
+                        <g class="flower-vase">
+                            <ellipse cx="190" cy="262" rx="46" ry="8" fill="#D4AF37" />
+                            <path
+                                d="M144 262 Q132 325 148 386 Q152 400 170 400 H210 Q228 400 232 386 Q248 325 236 262 Z"
+                                fill="url(#vasePorcelain)" stroke="#D4AF37" stroke-width="4" />
+                            <path d="M140 302 H240 L242 322 H138 Z" fill="#800020" />
+                            <circle cx="190" cy="312" r="9" fill="#F3D678" stroke="#5A0E24" stroke-width="2" />
+                            <ellipse cx="190" cy="403" rx="56" ry="7" fill="rgba(0,0,0,0.28)" />
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="petals-column right-petals">
+                    <button class="petal-btn p-right" data-petal="road" type="button">
+                        <span>Open Road</span>
+                    </button>
+                    <button class="petal-btn p-right" data-petal="sunshine" type="button">
+                        <span>Sunshine</span>
+                    </button>
+                    <button class="petal-btn p-right" data-petal="light" type="button">
+                        <span>Guiding Light</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="petal-detail-card" class="petal-detail-modal hidden">
+                <div class="expanded-petal-shape">
+                    <h4 id="petal-detail-title">Moon</h4>
+                    <p id="petal-detail-text"></p>
+                    <button id="close-petal-btn" class="gold-pill-btn" type="button">Pick Another Petal</button>
+                </div>
+            </div>
+
+            <button id="flowers-back-btn" class="back-menu-btn" type="button">Back to Menu</button>
+        </div>
+
+        <!-- ==================== FEATURE 4: CAMERA & MEMORIES ==================== -->
+        <div id="modal-camera" class="feature-overlay hidden">
+            <div class="camera-showcase">
+                <h2 class="special-day-heading">Enjoy your Special Day</h2>
+
+                <div class="gallery-track-wrap">
+                    <div id="gallery-row" class="gallery-row">
+                        <figure class="gallery-frame" data-index="0">
+                            <div class="photo-slot">
+                                <img src="gallery-1.jpg" alt="Gallery 1" data-label="gallery-1.jpg" />
+                            </div>
+                            <figcaption>01 • Pure Joy</figcaption>
+                        </figure>
+
+                        <figure class="gallery-frame" data-index="1">
+                            <div class="photo-slot">
+                                <img src="gallery-2.jpg" alt="Gallery 2" data-label="gallery-2.jpg" />
+                            </div>
+                            <figcaption>02 • Free Spirit</figcaption>
+                        </figure>
+
+                        <figure class="gallery-frame" data-index="2">
+                            <div class="photo-slot">
+                                <img src="gallery-3.jpg" alt="Gallery 3" data-label="gallery-3.jpg" />
+                            </div>
+                            <figcaption>03 • Golden Smile</figcaption>
+                        </figure>
+
+                        <figure class="gallery-frame" data-index="3">
+                            <div class="photo-slot">
+                                <img src="gallery-4.jpg" alt="Gallery 4" data-label="gallery-4.jpg" />
+                            </div>
+                            <figcaption>04 • Gentle Heart</figcaption>
+                        </figure>
+
+                        <figure class="gallery-frame" data-index="4">
+                            <div class="photo-slot">
+                                <img src="gallery-5.jpg" alt="Gallery 5" data-label="gallery-5.jpg" />
+                            </div>
+                            <figcaption>05 • Chapter 22</figcaption>
+                        </figure>
+                    </div>
+
+                    <div id="teddy-companion" class="teddy-companion" aria-hidden="true">
+                        <div class="teddy-hearts">
+                            <span>❤️</span>
+                            <span>✨</span>
+                        </div>
+                        <svg viewBox="0 0 100 100" width="70" height="70">
+                            <circle cx="28" cy="28" r="13" fill="#B57B4C" />
+                            <circle cx="28" cy="28" r="7" fill="#E6B894" />
+                            <circle cx="72" cy="28" r="13" fill="#B57B4C" />
+                            <circle cx="72" cy="28" r="7" fill="#E6B894" />
+                            <ellipse cx="50" cy="74" rx="22" ry="20" fill="#B57B4C" />
+                            <ellipse cx="50" cy="75" rx="13" ry="12" fill="#E6B894" />
+                            <circle cx="50" cy="44" r="24" fill="#C48958" />
+                            <ellipse cx="50" cy="50" rx="11" ry="8.5" fill="#F2D2B6" />
+                            <circle cx="41" cy="40" r="3" fill="#2B1810" />
+                            <circle cx="59" cy="40" r="3" fill="#2B1810" />
+                            <circle cx="42" cy="39" r="1" fill="#FFFFFF" />
+                            <circle cx="60" cy="39" r="1" fill="#FFFFFF" />
+                            <ellipse cx="50" cy="47" rx="4" ry="3" fill="#4A2511" />
+                            <path d="M46 52 Q50 56 54 52" stroke="#4A2511" stroke-width="2" fill="none"
+                                stroke-linecap="round" />
+                            <circle cx="33" cy="68" r="7" fill="#C48958" />
+                            <circle cx="67" cy="68" r="7" fill="#C48958" />
+                            <path d="M43 60 L50 64 L57 60 L50 67 Z" fill="#800020" />
+                        </svg>
+                    </div>
+                </div>
+
+                <button id="camera-back-btn" class="back-menu-btn" type="button">Click to go back</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
