@@ -12,22 +12,36 @@ document.addEventListener('DOMContentLoaded', () => {
         stages[stageNumber].scrollTop = 0;
     }
 
-    /* ==================== INSTANT BACKGROUND MUSIC CONTROLLER ==================== */
-    const BG_VIDEO_ID = 'lEFpxCyc3U4';
-    const ED_VIDEO_ID = '2Vv-BfVoq4g';
+    /* ==================== LOCAL MP3 MUSIC CONTROLLER ==================== */
+    let bgAudio = document.getElementById('bg-audio');
+    if (!bgAudio) {
+        bgAudio = document.createElement('audio');
+        bgAudio.id = 'bg-audio';
+        bgAudio.src = 'bg-music.mp3';
+        bgAudio.loop = true;
+        bgAudio.preload = 'auto';
+        document.body.appendChild(bgAudio);
+    }
+
+    let edAudio = document.getElementById('ed-audio');
+    if (!edAudio) {
+        edAudio = document.createElement('audio');
+        edAudio.id = 'ed-audio';
+        edAudio.src = 'perfect.mp3';
+        edAudio.preload = 'auto';
+        document.body.appendChild(edAudio);
+    }
 
     const bgMusicToggle = document.getElementById('bg-music-toggle');
     const bgMusicLabel = document.getElementById('bg-music-label');
     const eqBars = document.getElementById('eq-bars');
 
-    let bgPlayer = null;
-    let bgPlayerReady = false;
     let bgMusicWanted = true;
-    let bgMusicPlaying = false;
+    let bgAudioMissing = false;
     let edMusicActive = false;
 
     function updateMusicUI(isPlaying, customText) {
-        bgMusicPlaying = isPlaying;
+        if (bgAudioMissing && !customText) return;
         if (customText) {
             bgMusicLabel.textContent = customText;
         } else {
@@ -37,73 +51,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function startBgMusic() {
-        if (!bgMusicWanted || edMusicActive) return;
-        if (bgPlayer && bgPlayerReady) {
-            bgPlayer.unMute();
-            bgPlayer.setVolume(70);
-            bgPlayer.playVideo();
+        if (!bgMusicWanted || edMusicActive || bgAudioMissing || !bgAudio.paused) return;
+        bgAudio.volume = 0.7;
+        const playPromise = bgAudio.play();
+        if (playPromise !== undefined) {
+            playPromise
+                .then(() => updateMusicUI(true))
+                .catch(() => { });
         }
     }
 
     function pauseBgMusic() {
-        if (bgPlayer && bgPlayerReady) {
-            bgPlayer.pauseVideo();
+        if (!bgAudio.paused) {
+            bgAudio.pause();
         }
         updateMusicUI(false, edMusicActive ? 'Playing: Perfect' : 'BG Music: Off');
     }
 
-    function initYouTubePlayer() {
-        bgPlayer = new YT.Player('bg-music-slot', {
-            height: '200',
-            width: '200',
-            videoId: BG_VIDEO_ID,
-            playerVars: {
-                autoplay: 1,
-                loop: 1,
-                playlist: BG_VIDEO_ID,
-                controls: 0,
-                rel: 0,
-                playsinline: 1
-            },
-            events: {
-                onReady: (event) => {
-                    bgPlayerReady = true;
-                    event.target.setVolume(70);
-                    if (bgMusicWanted && !edMusicActive) {
-                        event.target.playVideo();
-                    }
-                },
-                onStateChange: (event) => {
-                    if (event.data === YT.PlayerState.PLAYING) {
-                        updateMusicUI(true);
-                    } else if (
-                        event.data === YT.PlayerState.PAUSED ||
-                        event.data === YT.PlayerState.UNSTARTED
-                    ) {
-                        if (!edMusicActive) {
-                            updateMusicUI(false);
-                        }
-                    }
-                }
-            }
-        });
-    }
+    bgAudio.addEventListener('error', () => {
+        bgAudioMissing = true;
+        updateMusicUI(false, 'Add bg-music.mp3');
+    });
 
-    window.onYouTubeIframeAPIReady = initYouTubePlayer;
+    startBgMusic();
 
-    if (window.YT && window.YT.Player) {
-        initYouTubePlayer();
-    } else {
-        const tag = document.createElement('script');
-        tag.src = 'https://www.youtube.com/iframe_api';
-        document.head.appendChild(tag);
-    }
-
-    ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
+    ['pointerdown', 'touchstart', 'scroll', 'keydown', 'click'].forEach((evt) => {
         document.addEventListener(
             evt,
             () => {
-                if (bgMusicWanted && !bgMusicPlaying && !edMusicActive) {
+                if (bgMusicWanted && bgAudio.paused && !edMusicActive) {
                     startBgMusic();
                 }
             },
@@ -113,8 +89,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     bgMusicToggle.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (edMusicActive) return;
-        if (bgMusicPlaying) {
+        if (edMusicActive || bgAudioMissing) return;
+        if (!bgAudio.paused) {
             bgMusicWanted = false;
             pauseBgMusic();
         } else {
@@ -276,7 +252,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const fullLetterStep = document.getElementById('full-letter-step');
 
     const modalMusic = document.getElementById('modal-music');
-    const ytSlot = document.getElementById('youtube-player-slot');
 
     const modalFlowers = document.getElementById('modal-flowers');
     const bouquetStage = document.getElementById('bouquet-stage');
@@ -369,16 +344,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 edMusicActive = true;
                 pauseBgMusic();
 
-                ytSlot.innerHTML = `
-          <iframe
-            width="200"
-            height="200"
-            src="https://www.youtube.com/embed/${ED_VIDEO_ID}?start=20&autoplay=1&rel=0"
-            title="Perfect - Ed Sheeran"
-            allow="autoplay; encrypted-media"
-            allowfullscreen>
-          </iframe>
-        `;
+                edAudio.volume = 0.85;
+                if (edAudio.readyState >= 1) {
+                    edAudio.currentTime = 20;
+                } else {
+                    edAudio.addEventListener(
+                        'loadedmetadata',
+                        () => {
+                            edAudio.currentTime = 20;
+                        },
+                        { once: true }
+                    );
+                }
+                edAudio.play().catch(() => { });
                 modalMusic.classList.remove('hidden');
             }
 
@@ -408,7 +386,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     modalMusic.addEventListener('click', () => {
-        ytSlot.innerHTML = '';
+        edAudio.pause();
+        edAudio.currentTime = 0;
         edMusicActive = false;
         modalMusic.classList.add('hidden');
         if (bgMusicWanted) {

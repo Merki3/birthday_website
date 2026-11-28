@@ -16,14 +16,14 @@
 <body>
 
     <!-- Hidden Background Music Player (YouTube: lEFpxCyc3U4) -->
-    <div id="bg-music-slot" class="yt-hidden-frame" aria-hidden="true"></div>
+    <audio id="bg-audio" src="bg-music.mp3" loop preload="auto"></audio>
+    <audio id="ed-audio" src="perfect.mp3" preload="auto"></audio>
 
-    <!-- Floating Background Music Pill -->
     <button id="bg-music-toggle" class="music-pill" type="button" title="Toggle Background Music">
         <span class="eq-bars" id="eq-bars">
             <i></i><i></i><i></i>
         </span>
-        <span id="bg-music-label">Music: Starting...</span>
+        <span id="bg-music-label">BG Music: Off</span>
     </button>
 
     <!-- ==================== STAGE 1: NOTEBOOK COVER CALENDAR ==================== -->
@@ -542,7 +542,7 @@
                     </div>
                 </div>
 
-                <div id="youtube-player-slot" class="yt-hidden-frame"></div>
+
 
                 <p class="return-cue light-cue">Click again to go back</p>
             </div>
